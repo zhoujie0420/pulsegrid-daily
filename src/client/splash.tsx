@@ -30,32 +30,32 @@ export const Splash = () => {
   const completed = Boolean(data?.todayCompletion);
 
   return (
-    <div className="min-h-screen w-full bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-2.5 relative overflow-hidden">
       {/* Subtle radial glow */}
       <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-orange-500/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-cyan-500/15 blur-3xl" />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 backdrop-blur-md p-5 shadow-2xl flex flex-col items-center gap-4">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 backdrop-blur-md p-3.5 shadow-2xl flex flex-col items-center gap-2.5">
         {/* Header Badge */}
-        <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-950/60 border border-cyan-500/30 px-3 py-1 rounded-full">
+        <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-950/60 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">
           <span>⚡ Daily Circuit #{puzzleNumber}</span>
           <span className="text-slate-500">•</span>
           <span className="text-slate-300">{dayKey}</span>
         </div>
 
         {/* Title */}
-        <div className="text-center space-y-1">
-          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent">
+        <div className="text-center space-y-0.5">
+          <h1 className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent">
             PulseGrid Daily
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-xs text-slate-400">
             Rotate conduits to power all <span className="text-amber-300 font-semibold">◆ Relays</span> and hit the{' '}
             <span className="text-orange-400 font-semibold">🎯 Core</span> in Par moves.
           </p>
         </div>
 
         {/* Mini animated circuit preview */}
-        <div className="grid grid-cols-5 gap-1.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+        <div className="grid grid-cols-5 gap-1 p-2 rounded-xl bg-slate-950/80 border border-slate-800">
           {[
             '⚡', '━', '┓', '┃', '┛',
             '┃', '┏', '┻', '━', '◆',
@@ -67,9 +67,9 @@ export const Splash = () => {
             return (
               <div
                 key={idx}
-                className={`w-9 h-9 rounded-lg flex items-center justify-center text-sm font-mono font-bold border ${
+                className={`w-7 h-7 rounded-md flex items-center justify-center text-xs font-mono font-bold border ${
                   lit
-                    ? 'bg-cyan-500/15 border-cyan-400/60 text-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.3)]'
+                    ? 'bg-cyan-500/15 border-cyan-400/60 text-cyan-300 shadow-[0_0_8px_rgba(6,182,212,0.3)]'
                     : 'bg-slate-900 border-slate-800 text-slate-600'
                 }`}
               >
@@ -81,23 +81,23 @@ export const Splash = () => {
 
         {/* Stats Strip */}
         <div className="w-full grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-2 px-1">
-            <div className="text-xs text-slate-400">Player</div>
+          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-1.5 px-1">
+            <div className="text-[10px] text-slate-400">Player</div>
             <div className="text-xs font-bold text-slate-100 truncate px-1">u/{username}</div>
           </div>
-          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-2 px-1">
-            <div className="text-xs text-slate-400">Streak</div>
-            <div className="text-sm font-extrabold text-orange-400">🔥 {streak}d</div>
+          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-1.5 px-1">
+            <div className="text-[10px] text-slate-400">Streak</div>
+            <div className="text-xs font-extrabold text-orange-400">🔥 {streak}d</div>
           </div>
-          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-2 px-1">
-            <div className="text-xs text-slate-400">Solved Today</div>
-            <div className="text-sm font-extrabold text-cyan-400">{solvedToday}</div>
+          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-1.5 px-1">
+            <div className="text-[10px] text-slate-400">Solved Today</div>
+            <div className="text-xs font-extrabold text-cyan-400">{solvedToday}</div>
           </div>
         </div>
 
         {/* CTA Button */}
         <button
-          className="w-full py-3 px-6 rounded-xl font-bold text-base text-white bg-gradient-to-r from-[#FF4500] to-orange-500 hover:from-orange-500 hover:to-amber-500 shadow-lg shadow-orange-600/30 cursor-pointer transition-all active:scale-[0.98]"
+          className="w-full py-2.5 px-5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-[#FF4500] to-orange-500 hover:from-orange-500 hover:to-amber-500 shadow-lg shadow-orange-600/30 cursor-pointer transition-all active:scale-[0.98]"
           onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}
         >
           {completed
